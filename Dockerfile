@@ -90,6 +90,7 @@ RUN apt-get update && apt-get upgrade -y && apt-get install -y --no-install-reco
     libsnmp-dev \
     nano \
     python3-vcstool \
+    ros-noetic-rosmon \
     wget \
     unzip \
 && rm -rf /var/lib/apt/lists/*    
