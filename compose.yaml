@@ -1,5 +1,5 @@
 services:
-  workspace:
+  noetic-workspace:
     image: noetic-workspace
     build:
       context: .
@@ -21,3 +21,47 @@ services:
     command: /bin/bash
     privileged: true
 
+  rolling-workspace:
+    image: rolling-workspace
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: rolling-workspace
+
+    # Interactive shell
+    stdin_open: true
+    tty: true
+    # Networking and IPC for ROS 2
+    network_mode: host
+    ipc: host
+    environment:
+      DISPLAY: $DISPLAY
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix
+      - ~/.Xauthority:/home/devuser/.Xauthority
+      - ./:/workspaces:cached
+    command: /bin/bash
+    privileged: true
+  
+  humble-workspace:
+    image: humble-workspace
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: humble-workspace
+
+    # Interactive shell
+    stdin_open: true
+    tty: true
+    # Networking and IPC for ROS 2
+    network_mode: host
+    ipc: host
+    environment:
+      DISPLAY: $DISPLAY
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix
+      - ~/.Xauthority:/home/devuser/.Xauthority
+      - ./:/workspaces:cached
+    command: /bin/bash
+    privileged: true
+  

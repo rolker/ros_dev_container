@@ -113,3 +113,109 @@ RUN ln -s /workspaces /home/${USERNAME}/workspaces
 USER ${USERNAME}
 
 RUN echo "source /opt/ros/noetic/setup.bash" >> ~/.bashrc
+
+
+
+#####################
+# rolling workspace #
+#####################
+
+
+FROM ros:rolling-ros-core as rolling-workspace
+
+SHELL [ "/bin/bash" , "-c" ]
+
+ARG DEBIAN_FRONTEND=noninteractive
+RUN apt-get update && apt-get upgrade -y && apt-get install -y --no-install-recommends \
+    bash-completion \
+    build-essential \
+    git \
+    less \
+    nano \
+    python3-colcon-common-extensions \
+    python3-rosdep \
+    python3-vcstool \
+    sudo \
+    wget \
+    unzip \
+&& rm -rf /var/lib/apt/lists/*    
+
+RUN rosdep init \
+ && rosdep fix-permissions \
+ && rosdep update
+
+
+ARG USERNAME=devuser
+ARG UID=1000
+ARG GID=${UID}
+
+# Create new user and home directory
+RUN groupadd --gid $GID $USERNAME \
+ && useradd --uid ${GID} --gid ${UID} --create-home ${USERNAME} \
+ && echo ${USERNAME} ALL=\(root\) NOPASSWD:ALL > /etc/sudoers.d/${USERNAME} \
+ && chmod 0440 /etc/sudoers.d/${USERNAME} \
+ && mkdir -p /home/${USERNAME} \
+ && chown -R ${UID}:${GID} /home/${USERNAME} \
+ && adduser ${USERNAME} video
+
+RUN ln -s /workspaces /home/${USERNAME}/workspaces
+
+# Set the user and source entrypoint in the user's .bashrc file
+USER ${USERNAME}
+
+RUN echo "source /opt/ros/rolling/setup.bash" >> ~/.bashrc
+
+ENV SHELL /bin/bash
+CMD ["/bin/bash"]
+
+#####################
+# humble  workspace #
+#####################
+
+
+FROM ros:humble-ros-core as humble-workspace
+
+SHELL [ "/bin/bash" , "-c" ]
+
+ARG DEBIAN_FRONTEND=noninteractive
+RUN apt-get update && apt-get upgrade -y && apt-get install -y --no-install-recommends \
+    bash-completion \
+    build-essential \
+    git \
+    less \
+    nano \
+    python3-colcon-common-extensions \
+    python3-rosdep \
+    python3-vcstool \
+    sudo \
+    wget \
+    unzip \
+&& rm -rf /var/lib/apt/lists/*    
+
+RUN rosdep init \
+ && rosdep fix-permissions \
+ && rosdep update
+
+
+ARG USERNAME=devuser
+ARG UID=1000
+ARG GID=${UID}
+
+# Create new user and home directory
+RUN groupadd --gid $GID $USERNAME \
+ && useradd --uid ${GID} --gid ${UID} --create-home ${USERNAME} \
+ && echo ${USERNAME} ALL=\(root\) NOPASSWD:ALL > /etc/sudoers.d/${USERNAME} \
+ && chmod 0440 /etc/sudoers.d/${USERNAME} \
+ && mkdir -p /home/${USERNAME} \
+ && chown -R ${UID}:${GID} /home/${USERNAME} \
+ && adduser ${USERNAME} video
+
+RUN ln -s /workspaces /home/${USERNAME}/workspaces
+
+# Set the user and source entrypoint in the user's .bashrc file
+USER ${USERNAME}
+
+RUN echo "source /opt/ros/humble/setup.bash" >> ~/.bashrc
+
+ENV SHELL /bin/bash
+CMD ["/bin/bash"]

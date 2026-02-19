@@ -1,6 +1,6 @@
 {
-  "name": "noetic-dev-container",
+  "name": "rolling-dev-container",
   "dockerComposeFile": "../compose.yaml",
-  "service": "workspace",
+  "service": "rolling-workspace",
   "workspaceFolder": "/workspaces"
 }
